@@ -1,0 +1,42 @@
+{
+  "kind": "collectionType",
+  "collectionName": "simpanans",
+  "info": {
+    "singularName": "simpanan",
+    "pluralName": "simpanans",
+    "displayName": "simpanan"
+  },
+  "options": {
+    "draftAndPublish": true
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "tanggal": {
+      "type": "date"
+    },
+    "jumlah": {
+      "type": "decimal"
+    },
+    "keterangan": {
+      "type": "text"
+    },
+    "anggota": {
+      "type": "relation",
+      "relation": "manyToOne",
+      "target": "api::anggota.anggota",
+      "inversedBy": "simpanans"
+    },
+    "jenis_simpanan": {
+      "type": "relation",
+      "relation": "manyToOne",
+      "target": "api::jenis-simpanan.jenis-simpanan",
+      "inversedBy": "simpanans"
+    },
+    "transaksi_kasses": {
+      "type": "relation",
+      "relation": "oneToMany",
+      "target": "api::transaksi-kass.transaksi-kass",
+      "mappedBy": "simpanan"
+    }
+  }
+}

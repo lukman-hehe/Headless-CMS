@@ -1,0 +1,53 @@
+{
+  "kind": "collectionType",
+  "collectionName": "anggotas",
+  "info": {
+    "singularName": "anggota",
+    "pluralName": "anggotas",
+    "displayName": "anggota"
+  },
+  "options": {
+    "draftAndPublish": true
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "kode_anggota": {
+      "type": "string",
+      "required": true
+    },
+    "nik": {
+      "type": "string"
+    },
+    "nama": {
+      "type": "string"
+    },
+    "alamat": {
+      "type": "string"
+    },
+    "telepon": {
+      "type": "string"
+    },
+    "tanggal_daftar": {
+      "type": "date"
+    },
+    "statuss": {
+      "type": "enumeration",
+      "enum": [
+        "aktif",
+        "nonaktif"
+      ]
+    },
+    "simpanans": {
+      "type": "relation",
+      "relation": "oneToMany",
+      "target": "api::simpanan.simpanan",
+      "mappedBy": "anggota"
+    },
+    "pinjamen": {
+      "type": "relation",
+      "relation": "oneToMany",
+      "target": "api::pinjaman.pinjaman",
+      "mappedBy": "anggota"
+    }
+  }
+}

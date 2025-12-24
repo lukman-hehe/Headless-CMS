@@ -1,0 +1,49 @@
+{
+  "kind": "collectionType",
+  "collectionName": "transaksi_kasses",
+  "info": {
+    "singularName": "transaksi-kass",
+    "pluralName": "transaksi-kasses",
+    "displayName": "transaksi_kass"
+  },
+  "options": {
+    "draftAndPublish": true
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "tanggal": {
+      "type": "date"
+    },
+    "kategori": {
+      "type": "enumeration",
+      "enum": [
+        "simpanan",
+        "angsuran",
+        "pengeluaran",
+        "pinjaman",
+        "lain"
+      ]
+    },
+    "nominal": {
+      "type": "decimal"
+    },
+    "saldo": {
+      "type": "decimal"
+    },
+    "keterangan": {
+      "type": "text"
+    },
+    "pinjaman": {
+      "type": "relation",
+      "relation": "manyToOne",
+      "target": "api::pinjaman.pinjaman",
+      "inversedBy": "transaksi_kasses"
+    },
+    "simpanan": {
+      "type": "relation",
+      "relation": "manyToOne",
+      "target": "api::simpanan.simpanan",
+      "inversedBy": "transaksi_kasses"
+    }
+  }
+}
